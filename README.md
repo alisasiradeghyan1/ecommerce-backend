@@ -284,24 +284,6 @@ Key environment variables to configure:
 6. Set permissions: `chmod -R 775 storage bootstrap/cache`
 7. Configure web server to point to `public/` directory
 
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 📧 Support
-
-For support or questions, please open an issue on the GitHub repository.
-
 ## 👤 Author
 
 **Alisa Siradeghyan**
