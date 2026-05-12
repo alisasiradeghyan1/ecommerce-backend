@@ -1,66 +1,320 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Ecommerce Backend
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A modern PHP-based e-commerce backend application built with **Laravel 13** and **Filament 5**. This project provides a robust API and admin panel for managing e-commerce operations including products, orders, payments, and user management.
 
-## About Laravel
+## 🎯 Project Overview
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+This repository contains the backend infrastructure for an e-commerce platform, featuring:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Laravel 13 Framework** - A powerful PHP web framework
+- **Filament Admin Panel** - A modern admin interface for content management
+- **Stripe Integration** - Payment processing and management
+- **Laravel Sanctum** - API token authentication
+- **Docker Support** - Containerized deployment
+- **PostgreSQL Support** - Database with Docker compatibility
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🛠️ Tech Stack
 
-## Learning Laravel
+| Technology | Version | Purpose |
+|-----------|---------|---------|
+| PHP | 8.3+ | Programming Language |
+| Laravel | 13.0 | Web Framework |
+| Filament | 5.0 | Admin Panel |
+| Laravel Sanctum | 4.0 | API Authentication |
+| Laravel Breeze | 2.0 | Authentication Scaffolding |
+| Stripe | 20.1 | Payment Processing |
+| Guzzle HTTP | 7.2 | HTTP Client |
+| Docker | - | Containerization |
+| PostgreSQL | - | Database (in Docker) |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**Language Composition:**
+- PHP: 99.7%
+- Dockerfile: 0.3%
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 📋 Prerequisites
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Before you begin, ensure you have the following installed:
 
-## Laravel Sponsors
+- **PHP 8.3** or higher
+- **Composer** - PHP dependency manager
+- **Node.js** and **npm** - For frontend assets
+- **Docker** and **Docker Compose** (optional, for containerized setup)
+- **PostgreSQL** or **MySQL** - Database server
+- **Redis** (optional) - For caching and queue management
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🚀 Getting Started
 
-### Premium Partners
+### 1. Clone the Repository
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+git clone https://github.com/alisasiradeghyan1/ecommerce-backend.git
+cd ecommerce-backend
+```
 
-## Contributing
+### 2. Install Dependencies
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install
+```
 
-## Code of Conduct
+### 3. Environment Setup
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Copy the example environment file:
 
-## Security Vulnerabilities
+```bash
+cp .env.example .env
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Update `.env` with your configuration:
 
-## License
+```env
+APP_NAME=YourAppName
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://localhost
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Database Configuration
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=ecommerce
+DB_USERNAME=root
+DB_PASSWORD=
+
+# Stripe Configuration
+STRIPE_SECRET=your_stripe_secret_key
+STRIPE_PUBLIC=your_stripe_public_key
+STRIPE_WEBHOOK_SECRET=your_stripe_webhook_secret
+```
+
+### 4. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+### 5. Run Database Migrations
+
+```bash
+php artisan migrate
+```
+
+### 6. Seed the Database (Optional)
+
+```bash
+php artisan db:seed
+```
+
+### 7. Start Development Server
+
+```bash
+php artisan serve
+```
+
+The application will be available at `http://localhost:8000`
+
+## 🐳 Docker Setup
+
+### Using Docker Compose
+
+1. **Build the Docker image:**
+
+   ```bash
+   docker build -t ecommerce-backend .
+   ```
+
+2. **Run with Docker Compose:**
+
+   ```bash
+   docker-compose up -d
+   ```
+
+### Dockerfile Overview
+
+The project includes a `Dockerfile` configured with:
+
+- **Base Image:** PHP 8.5 FPM
+- **Extensions:** PDO, PostgreSQL, Intl, Zip, Redis
+- **Composer:** Latest version installed
+- **Working Directory:** `/var/www`
+
+## 📚 Project Structure
+
+```
+ecommerce-backend/
+├── app/                    # Application code
+│   ├── Models/            # Eloquent models
+│   ├── Http/              # Controllers and middleware
+│   └── Services/          # Business logic
+├── config/                # Configuration files
+├── database/              # Migrations and seeders
+├── routes/                # API and web routes
+├── storage/               # Logs and file storage
+├── tests/                 # Unit and feature tests
+├── bootstrap/             # Laravel bootstrap files
+├── resources/             # Views and assets
+├── composer.json          # PHP dependencies
+├── Dockerfile             # Docker configuration
+├── .env.example           # Environment variables template
+└── README.md              # This file
+```
+
+## 🔐 Key Features
+
+### Authentication
+
+- **Laravel Sanctum** - Token-based API authentication
+- **Laravel Breeze** - User authentication scaffolding
+- Built-in user registration and login
+
+### Payment Processing
+
+- **Stripe Integration** - Secure payment handling
+- Webhook support for payment events
+- Order payment management
+
+### Admin Panel
+
+- **Filament Admin Dashboard** - Modern admin interface
+- Resource management
+- Built-in CRUD operations
+
+### API
+
+- RESTful API endpoints
+- Token-based authentication
+- Error handling and validation
+
+## 🧪 Testing
+
+Run tests using PHPUnit:
+
+```bash
+php artisan test
+```
+
+For code style checking:
+
+```bash
+composer run-script pint
+```
+
+## 📦 Key Dependencies
+
+| Package | Purpose |
+|---------|---------|
+| `laravel/framework` | Core framework |
+| `filament/filament` | Admin panel |
+| `laravel/sanctum` | API authentication |
+| `stripe/stripe-php` | Payment processing |
+| `guzzlehttp/guzzle` | HTTP requests |
+| `laravel/breeze` | Auth scaffolding |
+
+### Development Dependencies
+
+| Package | Purpose |
+|---------|---------|
+| `phpunit/phpunit` | Testing framework |
+| `laravel/pint` | Code styling |
+| `laravel/sail` | Docker development environment |
+| `fakerphp/faker` | Data generation for testing |
+
+## 🔧 Configuration
+
+### Database
+
+Configure your database connection in `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=ecommerce
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### Cache & Session
+
+```env
+CACHE_DRIVER=file
+SESSION_DRIVER=file
+REDIS_HOST=127.0.0.1
+REDIS_PORT=6379
+```
+
+### Mail
+
+```env
+MAIL_MAILER=smtp
+MAIL_HOST=mailpit
+MAIL_PORT=1025
+MAIL_FROM_ADDRESS=hello@example.com
+```
+
+## 📝 Environment Variables
+
+Key environment variables to configure:
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `APP_ENV` | Application environment | `local` or `production` |
+| `APP_DEBUG` | Debug mode | `true` or `false` |
+| `DB_CONNECTION` | Database type | `mysql` or `pgsql` |
+| `STRIPE_SECRET` | Stripe secret key | `sk_test_...` |
+| `STRIPE_PUBLIC` | Stripe public key | `pk_test_...` |
+
+## 🚢 Deployment
+
+### Prerequisites
+
+- PHP 8.3+ on server
+- Composer installed
+- Web server (Apache/Nginx)
+- PostgreSQL/MySQL database
+
+### Steps
+
+1. Clone repository to production server
+2. Install dependencies: `composer install --no-dev`
+3. Set `.env` with production values
+4. Run migrations: `php artisan migrate --force`
+5. Clear cache: `php artisan cache:clear`
+6. Set permissions: `chmod -R 775 storage bootstrap/cache`
+7. Configure web server to point to `public/` directory
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 📧 Support
+
+For support or questions, please open an issue on the GitHub repository.
+
+## 👤 Author
+
+**Alisa Siradeghyan**
+- GitHub: [@alisasiradeghyan1](https://github.com/alisasiradeghyan1)
+
+## 📚 Resources
+
+- [Laravel Documentation](https://laravel.com/docs)
+- [Filament Documentation](https://filamentphp.com/docs)
+- [Stripe API Documentation](https://stripe.com/docs/api)
+- [Docker Documentation](https://docs.docker.com/)
+
+---
+
+**Created:** May 2026
+**Last Updated:** May 12, 2026
